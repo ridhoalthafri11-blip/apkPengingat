@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow - Todo List Premium</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Effects -->
+  <div class="bg-effects">
+    <div class="bg-mesh"></div>
+    <div class="bg-grid"></div>
+    <div class="blur-circle blur-circle-1"></div>
+    <div class="blur-circle blur-circle-2"></div>
+    <div class="blur-circle blur-circle-3"></div>
+    <div class="blur-circle blur-circle-4"></div>
+    <div class="floating-shape floating-shape-1"></div>
+    <div class="floating-shape floating-shape-2"></div>
+    <div class="floating-shape floating-shape-3"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <span class="navbar-logo">&#10003; APK Pengingat by Ridho</span>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="container">
+
+    <!-- Dashboard Statistics -->
+    <section class="dashboard" id="dashboard">
+      <div class="stat-card" data-stat="total">
+        <div class="stat-icon stat-icon-total">&#128203;</div>
+        <div class="stat-info">
+          <span class="stat-number" id="statTotal">0</span>
+          <span class="stat-label">Total Tugas</span>
+        </div>
+      </div>
+      <div class="stat-card" data-stat="pending">
+        <div class="stat-icon stat-icon-pending">&#9203;</div>
+        <div class="stat-info">
+          <span class="stat-number" id="statPending">0</span>
+          <span class="stat-label">Pending</span>
+        </div>
+      </div>
+      <div class="stat-card" data-stat="completed">
+        <div class="stat-icon stat-icon-completed">&#9989;</div>
+        <div class="stat-info">
+          <span class="stat-number" id="statCompleted">0</span>
+          <span class="stat-label">Selesai</span>
+        </div>
+      </div>
+      <div class="stat-card" data-stat="cancelled">
+        <div class="stat-icon stat-icon-cancelled">&#10060;</div>
+        <div class="stat-info">
+          <span class="stat-number" id="statCancelled">0</span>
+          <span class="stat-label">Dibatalkan</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form Tambah Tugas -->
+    <section class="form-section" id="formSection">
+      <form class="task-form" id="taskForm">
+        <div class="form-group">
+          <label for="taskName">Nama Tugas</label>
+          <input type="text" id="taskName" placeholder="Belajar JavaScript" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taskDate">Deadline Tanggal</label>
+            <input type="date" id="taskDate" required>
+          </div>
+          <div class="form-group">
+            <label for="taskTime">Deadline Jam</label>
+            <input type="time" id="taskTime" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="btnAdd">
+          + Tambah Tugas
+        </button>
+      </form>
+    </section>
+
+    <!-- Search & Filter -->
+    <section class="toolbar" id="toolbar">
+      <div class="search-wrapper">
+        <span class="search-icon">&#128269;</span>
+        <input type="text" class="search-input" id="searchInput" placeholder="Cari tugas...">
+      </div>
+      <div class="filter-wrapper">
+        <select class="filter-select" id="filterSelect">
+          <option value="all">Semua</option>
+          <option value="pending">Pending</option>
+          <option value="completed">Selesai</option>
+          <option value="cancelled">Dibatalkan</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Task List -->
+    <section class="task-section" id="taskSection">
+      <div class="task-list" id="taskList"></div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState">
+        <svg class="empty-svg" width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="30" width="80" height="65" rx="8" stroke="#475569" stroke-width="2" fill="none"/>
+          <line x1="35" y1="50" x2="85" y2="50" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+          <line x1="35" y1="62" x2="70" y2="62" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+          <line x1="35" y1="74" x2="60" y2="74" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="90" cy="85" r="18" stroke="#3b82f6" stroke-width="2" fill="none"/>
+          <path d="M82 85L88 91L98 79" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="empty-text">&#128203; Belum ada tugas</p>
+        <p class="empty-sub">Tambahkan tugas pertama Anda untuk mulai produktif.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+   <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Ridho Althafri. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
